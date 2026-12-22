@@ -1407,7 +1407,7 @@
     function initConsentNotice() {
         const banner = byId('consentBanner');
         if (!banner) return;
-        if (!S.isConsentNoticeDismissed()) {
+        if (C.ADS_CONFIG.enabled && !S.isConsentNoticeDismissed()) {
             banner.classList.remove('hidden');
         }
         const acceptBtn = byId('consentAcceptBtn');

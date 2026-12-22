@@ -357,10 +357,12 @@ button {
 }
 
 .frontpiece-kicker {
+    display: block;
     font-family: var(--font-mono);
     font-size: 10.5px;
     font-weight: 600;
     letter-spacing: 0.1em;
+    line-height: 1.4;
     text-transform: uppercase;
     color: var(--accent);
     margin: 0 0 6px;

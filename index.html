@@ -3,14 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RataZero — Kalkulator Kredytu Hipotecznego, Nadpłat i Porównywarka Ofert</title>
-    <meta name="description" content="Darmowy kalkulator kredytu hipotecznego i nadpłat w Polsce. Sprawdź ratę miesięczną, czas do zera, wkład własny 10% vs 20%, realne RRSO, koszty okołokredytowe oraz porównaj oferty banków i nieruchomości.">
+    <title>Kalkulator Kredytu Hipotecznego i Nadpłat 2026 | RataZero</title>
+    <meta name="description" content="Kupujesz mieszkanie lub planujesz nadpłaty? Policz ratę, czas do zera, koszty na start (PCC, notariusz), kredyt vs najem i wpływ inflacji — bez spamu.">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="RataZero — Kalkulator Kredytu Hipotecznego i Nadpłat">
-    <meta property="og:description" content="Policz ratę miesięczną, czas do spłaty do zera, wkład własny 10% i 20% (optymalny) oraz porównaj oferty banków bez rejestracji.">
+    <meta property="og:site_name" content="RataZero">
+    <meta property="og:title" content="Kalkulator Kredytu Hipotecznego i Nadpłat 2026 | RataZero">
+    <meta property="og:description" content="Sprawdź realną ratę z czynszem, czas do zera, wkład 10% vs 20%, koszty na start, kredyt vs najem, inflację i porównaj oferty banków — bez rejestracji i podawania telefonu.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ratazero.pl/">
     <meta property="og:locale" content="pl_PL">
+    <meta property="og:image" content="https://ratazero.pl/assets/og-ratazero.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1344">
+    <meta property="og:image:height" content="756">
+    <meta property="og:image:alt" content="RataZero — Kalkulator kredytu hipotecznego, nadpłat i porównywarka ofert">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kalkulator Kredytu Hipotecznego i Nadpłat 2026 | RataZero">
+    <meta name="twitter:description" content="Policz ratę, czas do zera, koszty na start, kredyt vs najem i realny koszt po inflacji. Porównaj oferty banków bez rejestracji.">
+    <meta name="twitter:image" content="https://ratazero.pl/assets/og-ratazero.jpg">
     <link rel="canonical" href="https://ratazero.pl/">
     <meta name="theme-color" content="#F4EFE6">
 
@@ -51,18 +61,85 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "RataZero",
-        "url": "https://ratazero.pl/",
-        "applicationCategory": "FinanceApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "pl",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "PLN"
-        },
-        "description": "Bezpłatny kalkulator kredytu hipotecznego, nadpłat, wkładu własnego 10% vs 20% oraz porównywarka ofert bankowych w Polsce."
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "name": "RataZero — Kalkulator Kredytu Hipotecznego i Nadpłat",
+                "alternateName": "RataZero",
+                "url": "https://ratazero.pl/",
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Web",
+                "inLanguage": "pl",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "PLN"
+                },
+                "featureList": [
+                    "Kalkulator raty miesięcznej i czasu spłaty do zera (raty równe i malejące)",
+                    "Symulator nadpłat miesięcznych i jednorazowych",
+                    "Porównanie wkładu własnego 10% vs 20% oraz gotówki na start (PCC, notariusz, KW)",
+                    "Porównanie kredytu hipotecznego z najmem mieszkania z waloryzacją inflacyjną",
+                    "Analiza wpływu inflacji na realny koszt kredytu w dzisiejszych złotych",
+                    "Średnie rynkowe oprocentowanie nowych kredytów wg NBP i test budżetu domowego",
+                    "Porównywarka do 10 ofert bankowych i nieruchomości z eksportem CSV i PDF"
+                ],
+                "description": "Bezpłatny, niezależny kalkulator kredytu hipotecznego, nadpłat, kosztów zakupu mieszkania, kredytu vs najmu, wpływu inflacji oraz porównywarka ofert bankowych w Polsce."
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Czym różni się oprocentowanie nominalne od RRSO?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Bank nalicza miesięczne odsetki od oprocentowania nominalnego (wskaźnik POLSTR/WIBOR + marża lub stopa stała, podzielone przez 12). RRSO to roczny wskaźnik porównawczy, który uwzględnia również prowizję, obowiązkowe polisy, operat oraz kapitalizację. RataZero wylicza ratę z oprocentowania nominalnego, a RRSO podaje osobno — bez podwójnego liczenia kosztów."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Dlaczego 20% wkładu własnego jest w Polsce optymalne?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Rekomendacja S KNF wyznacza docelowy wkład własny na 20% wartości nieruchomości. Osiągnięcie tego progu otwiera dostęp do ofert wszystkich banków bez dopłat za niski wkład i wyraźnie obniża pożyczany kapitał, od którego przez 20–30 lat naliczane są odsetki."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Ile gotówki na start trzeba mieć przy zakupie mieszkania w dużym mieście?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Poza samym wkładem własnym (10%–20% ceny mieszkania, czyli przy mieszkaniu za 700–850 tys. zł w Warszawie, Krakowie, Wrocławiu czy Trójmieście ok. 70–170 tys. zł) trzeba doliczyć opłaty okołokredytowe: notariusza z VAT, wpisy w księdze wieczystej (419 zł), operat szacunkowy, ewentualny podatek 2% PCC (0% dla pierwszego mieszkania z rynku wtórnego i na rynku pierwotnym) oraz rezerwę na wykończenie i poduszkę finansową."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Jak inflacja wpływa na realny koszt kredytu hipotecznego?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Inflacja co roku obniża siłę nabywczą pieniądza, więc przy stałym oprocentowaniu rata płacona za 15–25 lat waży realnie mniej w domowym budżecie (przy celu inflacyjnym NBP 2,5% rocznie ostatnia rata 25-letniego kredytu ma ok. 54% dzisiejszej siły nabywczej). W praktyce jednak długotrwały wzrost inflacji zwykle skłania bank centralny do podwyżek stóp procentowych."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Czy moje dane z kalkulatora i porównywarki są wysyłane na serwer?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Nie. RataZero działa w 100% lokalnie w Twojej przeglądarce — zapisane oferty trafiają wyłącznie do localStorage na Twoim urządzeniu, bez rejestracji i podawania numeru telefonu."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Co z ubezpieczeniem pomostowym do czasu wpisu hipoteki?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Od września 2022 r. na mocy Ustawy o kredycie hipotecznym banki w Polsce muszą zwrócić pobrane koszty pomostowe lub zaliczyć je na poczet spłaty kapitału po wpisie hipoteki do księgi wieczystej, dlatego w długim horyzoncie nie powiększają one trwale kosztu kredytu."
+                        }
+                    }
+                ]
+            }
+        ]
     }
     </script>
 </head>
@@ -133,11 +210,13 @@
         <section class="frontpiece">
             <div class="frontpiece-top">
                 <div>
-                    <p class="frontpiece-kicker">Niezależny arkusz kredytowy · Bez rejestracji i wysyłania danych</p>
-                    <h1 class="frontpiece-title">Policz ratę i <em>czas do zera</em>.</h1>
+                    <h1 class="frontpiece-title">
+                        <span class="frontpiece-kicker">Kalkulator kredytu hipotecznego i nadpłat · Bez rejestracji</span>
+                        Policz ratę i <em>czas do zera</em>.
+                    </h1>
                 </div>
                 <p class="frontpiece-lead">
-                    Wpisz cenę mieszkania i warunki z oferty banku. Od razu zobaczysz realną ratę, próg wkładu własnego 10% vs 20%, gotówkę na start i porównasz kilka ofert obok siebie.
+                    Kupujesz mieszkanie lub sprawdzasz ofertę banku? Policz pełną ratę z czynszem, wkład 10% vs 20%, gotówkę na start, kredyt vs najem, wpływ inflacji i porównaj oferty — bez spamu i podawania telefonu.
                 </p>
             </div>
 
@@ -1085,8 +1164,16 @@
                     <p>Rekomendacja S KNF wyznacza docelowy wkład własny na 20% wartości nieruchomości. Osiągnięcie tego progu otwiera dostęp do ofert wszystkich banków bez dopłat za niski wkład i wyraźnie obniża pożyczany kapitał, od którego przez 20–30 lat naliczane są odsetki.</p>
                 </details>
                 <details class="faq-item">
+                    <summary>Ile gotówki na start trzeba mieć przy zakupie mieszkania w dużym mieście?</summary>
+                    <p>Poza wkładem własnym (10%–20% ceny — przy mieszkaniu za 700–850 tys. zł w Warszawie, Krakowie, Wrocławiu, Trójmieście czy Poznaniu to ok. 70–170 tys. zł) zapłacisz koszty okołokredytowe: taksę notarialną z VAT, wpisy w księdze wieczystej (419 zł), wycenę (operat), ewentualny podatek 2% PCC (0% przy pierwszym mieszkaniu z rynku wtórnego i na rynku pierwotnym) oraz wykończenie lub remont. Dokładne wyliczenie znajdziesz w sekcji <strong>§05 Koszty na start</strong>.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Jak inflacja wpływa na realny koszt kredytu hipotecznego?</summary>
+                    <p>Inflacja co roku zmniejsza siłę nabywczą pieniądza, więc przy stałym oprocentowaniu rata płacona za 15–25 lat waży realnie mniej w budżecie domowym (przy celu inflacyjnym NBP 2,5% rocznie ostatnia rata 25-letniego kredytu ma ok. 54% dzisiejszej wartości). Pamiętaj jednak, że długotrwały wzrost inflacji w praktyce zwykle skłania bank centralny do podwyżek stóp procentowych.</p>
+                </details>
+                <details class="faq-item">
                     <summary>Czy moje dane z kalkulatora i porównywarki są wysyłane na serwer?</summary>
-                    <p>Nie. RataZero działa w 100% lokalnie w Twojej przeglądarce — zapisane oferty trafiają wyłącznie do <code>localStorage</code> na Twoim urządzeniu.</p>
+                    <p>Nie. RataZero działa w 100% lokalnie w Twojej przeglądarce — zapisane oferty trafiają wyłącznie do <code>localStorage</code> na Twoim urządzeniu, bez rejestracji i podawania numeru telefonu.</p>
                 </details>
                 <details class="faq-item">
                     <summary>Co z ubezpieczeniem pomostowym do czasu wpisu hipoteki?</summary>
