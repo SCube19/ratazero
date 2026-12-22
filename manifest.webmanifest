@@ -1,0 +1,17 @@
+{
+  "name": "RataZero — Kalkulator Kredytu Hipotecznego",
+  "short_name": "RataZero",
+  "description": "Kalkulator raty miesięcznej, czasu spłaty do zera, wkładu własnego 10%/20% i porównywarka ofert bankowych w Polsce.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4EFE6",
+  "theme_color": "#151412",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

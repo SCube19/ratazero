@@ -1,0 +1,7 @@
+# Local tooling & old backup files (keep out of public GitHub Pages repo)
+.agents/
+Kalkulator Spłaty Kredytu Hipotecznego.html
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

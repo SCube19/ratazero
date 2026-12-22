@@ -1,0 +1,40 @@
+name: Aktualizacja danych rynkowych NBP
+
+on:
+  schedule:
+    # Uruchamiane 5. i 18. dnia każdego miesiąca o 08:15 UTC:
+    # łapie zarówno comiesięczną publikację statystyk stóp procentowych NBP,
+    # jak i decyzje RPP o zmianie stopy referencyjnej.
+    - cron: '15 8 5,18 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-nbp-rates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz repozytorium
+        uses: actions/checkout@v4
+
+      - name: Skonfiguruj Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pobierz aktualne statystyki NBP (stopy + nowe kredyty)
+        run: python3 scripts/fetch_nbp_rates.py
+
+      - name: Zapisz zmiany, jeśli NBP opublikował nowe dane
+        run: |
+          if git diff --quiet data/nbp-rates.json js/nbp-data.js; then
+            echo "Brak nowych danych NBP — pomijam commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PERIOD=$(python3 -c "import json; d=json.load(open('data/nbp-rates.json', encoding='utf-8')); print(d['dataPeriod'])")
+          git add data/nbp-rates.json js/nbp-data.js
+          git commit -m "chore(data): aktualizacja stawek NBP (${PERIOD})"
+          git push

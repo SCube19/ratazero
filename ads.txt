@@ -1,0 +1,5 @@
+# Google AdSense ads.txt
+# Po akceptacji konta Google AdSense zastąp poniższe pub-XXXXXXXXXXXXXXXX swoim identyfikatorem wydawcy
+# (znajdziesz go w panelu AdSense -> Konto -> Ustawienia -> Informacje o koncie).
+# Usuń znak "#" na początku poniższej linii po uzupełnieniu:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

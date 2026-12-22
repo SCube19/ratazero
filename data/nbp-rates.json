@@ -1,0 +1,26 @@
+{
+  "source": "Narodowy Bank Polski (NBP)",
+  "sourceUrl": "https://nbp.pl/statystyka-i-sprawozdawczosc/statystyka-monetarna-i-finansowa/statystyka-stop-procentowych/",
+  "dataPeriod": "2026-10",
+  "baseRates": {
+    "referenceRatePct": 3.75,
+    "effectiveDate": "2026-03-05",
+    "publishedDate": "2026-03-05",
+    "trend": "spadek"
+  },
+  "mortgage": {
+    "period": "2026-10",
+    "newLoansPct": 6.05,
+    "newLoansPrevPct": 5.98,
+    "variablePct": 5.72,
+    "fixedOver1YPct": 6.13,
+    "allWithRenegPct": 6.02,
+    "rrsoPct": 6.33
+  },
+  "consumer": {
+    "period": "2026-10",
+    "newLoansPct": 9.95,
+    "newLoansPrevPct": 9.81,
+    "rrsoPct": 10.92
+  }
+}

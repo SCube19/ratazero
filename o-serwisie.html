@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O serwisie i metodologia obliczeń — RataZero</title>
+    <meta name="description" content="Poznaj metodologię obliczeń kalkulatora RataZero: wzory na ratę annuitetową i malejącą, wyliczanie realnego RRSO, taksy notarialnej oraz informacje kontaktowe.">
+    <link rel="canonical" href="https://ratazero.pl/o-serwisie.html">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script defer src="js/subpage.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand-link" href="index.html">
+                <img class="brand-logo" src="assets/favicon.svg" alt="" aria-hidden="true" width="30" height="30">
+                <span class="brand-name">RataZero</span>
+            </a>
+            <nav class="main-nav" aria-label="Nawigacja główna">
+                <a class="nav-link" href="index.html#kalkulator">01 Kalkulator</a>
+                <a class="nav-link" href="index.html#porownywarka">
+                    02 Porównywarka
+                    <span id="navCompareBadge" class="nav-badge hidden" aria-label="Liczba zapisanych ofert">0</span>
+                </a>
+                <a class="nav-link" href="poradnik.html">03 Poradnik</a>
+                <a class="nav-link is-current" href="o-serwisie.html" aria-current="page">04 Metodologia</a>
+            </nav>
+            <div class="header-actions">
+                <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Przełącz motyw kolorystyczny">
+                    <svg id="themeIconMoon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="square" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                    <svg id="themeIconSun" class="hidden" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path stroke-linecap="square" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="prose-shell">
+            <h1>O serwisie RataZero i metodologia obliczeń</h1>
+            <p class="prose-meta">Niezależny, bezserwerowy kalkulator kredytowy zaprojektowany dla polskich kredytobiorców</p>
+
+            <h2>Dlaczego powstało RataZero?</h2>
+            <p>
+                Większość darmowych kalkulatorów kredytowych w sieci skupia się na zbieraniu danych kontaktowych (leadów), miesza RRSO z oprocentowaniem nominalnym albo nie pozwala w prosty sposób zestawić obok siebie kilku ofert banków i różnych nieruchomości. <strong>RataZero</strong> rozwiązuje ten problem: bez formularzy kontaktowych, bez rejestracji i bez wysyłania Twoich liczb na serwer.
+            </p>
+
+            <h2>Metodologia obliczeń finansowych</h2>
+            <ul>
+                <li><strong>Miesięczna stopa procentowa:</strong> zgodnie z praktyką polskich banków obliczana jako <code>r = oprocentowanie_nominalne / 100 / 12</code> (gdzie oprocentowanie nominalne to stawka stała lub suma <em>POLSTR/WIBOR + marża</em>).</li>
+                <li><strong>Rata równa (annuitetowa):</strong> obliczana klasycznym wzorem <code>R = K · [r · (1 + r)^n] / [(1 + r)^n − 1]</code>, gdzie <code>K</code> to kwota kredytu, a <code>n</code> to liczba miesięcy umowy.</li>
+                <li><strong>Rata malejąca:</strong> stała część kapitałowa <code>K / n</code> powiększana co miesiąc o odsetki od bieżącego salda zadłużenia.</li>
+                <li><strong>Nadpłaty:</strong> w trybie <em>Stała łączna wpłata</em> każda nadpłata obniża bezpośrednio pozostały kapitał przy zachowaniu stałej łącznej wpłaty miesięcznej (matematycznie równoważne skróceniu okresu lub obniżeniu raty z utrzymaniem tego samego przelewu). W trybie <em>Stała nadpłata + niższa rata</em> po każdej nadpłacie obowiązkowa rata jest przeliczana na nowo dla pozostałego okresu umowy, a stała nadpłata dokładana jest ponad nową ratę.</li>
+                <li><strong>Szacowane RRSO:</strong> wyznaczane numerycznie (metodą Newtona-Raphsona z bezpiecznym domknięciem bisekcją) jako wewnętrzna roczna stopa zwrotu zrównująca kwotę wypłaconego kredytu (pomniejszoną o prowizję, wycenę oraz opłatę sądową i PCC od hipoteki) ze zdyskontowanymi przepływami miesięcznymi (raty bazowe + ubezpieczenia bankowe) — zgodnie z Załącznikiem nr 1 do Ustawy o kredycie hipotecznym.</li>
+                <li><strong>Taksa notarialna i PCC:</strong> wyliczane według ustawowych progów z Rozporządzenia Ministra Sprawiedliwości (+23% VAT i szacowane wypisy), z uwzględnieniem zwolnienia z 2% PCC dla pierwszego mieszkania na rynku wtórnym oraz 0% PCC dla rynku pierwotnego.</li>
+                <li><strong>Punkt odniesienia NBP (średnie rynkowe):</strong> pobierany automatycznie z oficjalnych plików statystycznych Narodowego Banku Polskiego (<code>static.nbp.pl</code>: <em>Statystyka stóp procentowych</em> — średnie ważone oprocentowanie nowo podpisywanych umów kredytowych w PLN w bankach komercyjnych oraz bieżąca stopa referencyjna NBP). Służy wyłącznie jako rynkowy punkt odniesienia i nie stanowi oferty konkretnego banku.</li>
+                <li><strong>Inflacja i realny koszt w dzisiejszych złotych:</strong> każda przyszła miesięczna płatność w miesiącu <code>m</code> jest dyskontowana czynnikiem <code>(1 + inflacja)^(m / 12)</code> (domyślnie dla celu inflacyjnego NBP 2,5% rocznie), a przybliżone realne RRSO wyznaczane jest wzorem Fishera <code>(1 + RRSO) / (1 + inflacja) − 1</code>. Model ma charakter edukacyjny i zakłada niezmienne oprocentowanie kredytu w horyzoncie symulacji.</li>
+            </ul>
+
+            <h2>Kontakt i zgłaszanie uwag</h2>
+            <p>
+                Znalazłeś błąd w obliczeniach, chcesz zaproponować nową funkcję albo nawiązać współpracę? Napisz na adres:
+                <a href="mailto:ratazero.kontakt@gmail.com"><strong>ratazero.kontakt@gmail.com</strong></a>.
+            </p>
+
+            <p class="prose-cta">
+                <a class="btn-primary" href="index.html">Otwórz kalkulator RataZero →</a>
+            </p>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a class="brand-link" href="index.html">
+                    <img class="brand-logo" src="assets/favicon.svg" alt="" aria-hidden="true" width="26" height="26">
+                    <span class="brand-name">RataZero</span>
+                </a>
+                <nav class="footer-links" aria-label="Linki prawne i informacyjne">
+                    <a href="index.html">Kalkulator</a>
+                    <a href="poradnik.html">Poradnik</a>
+                    <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+                    <a href="regulamin.html">Regulamin</a>
+                </nav>
+            </div>
+            <p class="footer-disclaimer">© 2026 RataZero. Kalkulacje mają charakter wyłącznie poglądowy.</p>
+        </div>
+    </footer>
+</body>
+</html>

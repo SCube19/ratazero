@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RataZero — Kalkulator Kredytu Hipotecznego, Nadpłat i Porównywarka Ofert</title>
+    <meta name="description" content="Darmowy kalkulator kredytu hipotecznego i nadpłat w Polsce. Sprawdź ratę miesięczną, czas do zera, wkład własny 10% vs 20%, realne RRSO, koszty okołokredytowe oraz porównaj oferty banków i nieruchomości.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="RataZero — Kalkulator Kredytu Hipotecznego i Nadpłat">
+    <meta property="og:description" content="Policz ratę miesięczną, czas do spłaty do zera, wkład własny 10% i 20% (optymalny) oraz porównaj oferty banków bez rejestracji.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ratazero.pl/">
+    <meta property="og:locale" content="pl_PL">
+    <link rel="canonical" href="https://ratazero.pl/">
+    <meta name="theme-color" content="#F4EFE6">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+
+    <!-- Triple-Stack Editorial Typography (full Polish latin-ext support) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!--
+        Google Consent Mode v2 (EEA / Polska) — odkomentuj przed włączeniem Google AdSense
+        i po aktywacji certyfikowanego banera CMP w panelu AdSense (Prywatność i wiadomości -> RODO):
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+            'ad_storage': 'denied',
+            'ad_user_data': 'denied',
+            'ad_personalization': 'denied',
+            'analytics_storage': 'denied',
+            'wait_for_update': 500
+        });
+    </script>
+    -->
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script defer src="js/constants.js"></script>
+    <script defer src="js/nbp-data.js"></script>
+    <script defer src="js/math.js"></script>
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/charts.js"></script>
+    <script defer src="js/app.js"></script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "RataZero",
+        "url": "https://ratazero.pl/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pl",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "PLN"
+        },
+        "description": "Bezpłatny kalkulator kredytu hipotecznego, nadpłat, wkładu własnego 10% vs 20% oraz porównywarka ofert bankowych w Polsce."
+    }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#kalkulator">Przejdź do kalkulatora</a>
+
+    <!-- Locked 3-Column Broadsheet Masthead -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand-link" href="index.html">
+                <img class="brand-logo" src="assets/favicon.svg" alt="" aria-hidden="true" width="30" height="30">
+                <span class="brand-name">RataZero</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Nawigacja główna">
+                <a id="navCalcLink" class="nav-link is-current" href="#kalkulator" aria-current="location">01 Kalkulator</a>
+                <a id="navCompareLink" class="nav-link" href="#porownywarka">
+                    02 Porównywarka
+                    <span id="navCompareBadge" class="nav-badge hidden" aria-label="Liczba zapisanych ofert">0</span>
+                </a>
+                <a class="nav-link" href="poradnik.html">03 Poradnik</a>
+                <a class="nav-link" href="o-serwisie.html">04 Metodologia</a>
+            </nav>
+
+            <div class="header-actions">
+                <label class="sr-only" for="currencySelect">Wybierz walutę</label>
+                <select id="currencySelect" class="select-compact" title="Waluta obliczeń">
+                    <option value="PLN" selected>PLN</option>
+                    <option value="EUR">EUR</option>
+                    <option value="USD">USD</option>
+                    <option value="GBP">GBP</option>
+                </select>
+
+                <button id="printPdfBtn" type="button" class="icon-btn" title="Drukuj lub zapisz cały raport jako PDF">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="square" d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+                        <rect x="6" y="14" width="12" height="7"/>
+                    </svg>
+                    <span class="btn-label-desktop">PDF</span>
+                </button>
+
+                <button id="themeToggleBtn" type="button" class="icon-btn" aria-label="Przełącz motyw kolorystyczny">
+                    <svg id="themeIconMoon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="square" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                    <svg id="themeIconSun" class="hidden" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path stroke-linecap="square" d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Optional Wide-Screen AdSense Side Rails (visible only on >= 1700px displays, hidden in Print/PDF) -->
+    <aside class="ad-rail ad-rail-left" data-ad-slot-key="sideLeft" aria-label="Reklama boczna lewa">
+        <span class="ad-label">REKLAMA · SIDE RAIL L</span>
+        <p class="ad-placeholder-text">160×600<br>(≥ 1700 px)</p>
+    </aside>
+    <aside class="ad-rail ad-rail-right" data-ad-slot-key="sideRight" aria-label="Reklama boczna prawa">
+        <span class="ad-label">REKLAMA · SIDE RAIL P</span>
+        <p class="ad-placeholder-text">160×600<br>(≥ 1700 px)</p>
+    </aside>
+
+    <main id="kalkulator" class="container">
+        <div id="printMetaStamp" class="print-only-stamp"></div>
+        <!-- Editorial Frontpiece -->
+        <section class="frontpiece">
+            <div class="frontpiece-top">
+                <div>
+                    <p class="frontpiece-kicker">Niezależny arkusz kredytowy · Bez rejestracji i wysyłania danych</p>
+                    <h1 class="frontpiece-title">Policz ratę i <em>czas do zera</em>.</h1>
+                </div>
+                <p class="frontpiece-lead">
+                    Wpisz cenę mieszkania i warunki z oferty banku. Od razu zobaczysz realną ratę, próg wkładu własnego 10% vs 20%, gotówkę na start i porównasz kilka ofert obok siebie.
+                </p>
+            </div>
+
+            <div class="mode-toolbar">
+                <div class="segmented" role="group" aria-label="Rodzaj kredytu">
+                    <button id="loanTypeMortgageBtn" type="button" class="seg-btn is-active" aria-pressed="true">Kredyt hipoteczny</button>
+                    <button id="loanTypeOtherBtn" type="button" class="seg-btn" aria-pressed="false">Gotówkowy / inny</button>
+                </div>
+
+                <button id="resetDefaultsBtn" type="button" class="btn-secondary btn-sm">Resetuj parametry</button>
+            </div>
+        </section>
+
+        <!-- Unified Exposed-Grid Broadsheet Workspace -->
+        <div class="broadsheet-grid">
+
+            <!-- LEFT SPREAD: Parameter Ledger -->
+            <aside class="ledger-controls" aria-label="Parametry kredytu">
+
+                <!-- § 01 Property & Down Payment (Mortgage Mode Only) -->
+                <section class="ledger-section" data-mortgage-only>
+                    <div class="ledger-head">
+                        <div class="label-with-tip">
+                            <h2 class="ledger-index"><span>§01</span>Nieruchomość i wkład</h2>
+                            <span class="info-tip">
+                                <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie LTV i wkładu własnego">?</button>
+                                <span class="info-tip-popover" role="tooltip">
+                                    <strong>Wkład własny</strong> to gotówka, którą wpłacasz z własnej kieszeni (reszta ceny to kredyt, czyli tzw. LTV). W Polsce optymalny próg to <strong>20%</strong> — daje najlepsze oferty i brak dopłat. Przy 10% bank zwykle dolicza wyższą marżę lub ubezpieczenie niskiego wkładu.
+                                </span>
+                            </span>
+                        </div>
+                        <span id="ltvStatusBadge" class="stamp stamp-optimal tabular-nums">LTV 80% • OPTYMALNY</span>
+                    </div>
+
+                    <div class="field-stack">
+                        <div class="field-group">
+                            <div class="field-row">
+                                <label for="propertyValueInput" class="field-label">Cena nieruchomości</label>
+                                <input id="propertyValueInput" type="number" min="50000" max="10000000" step="5000" value="650000" class="input-box input-box-w-lg tabular-nums">
+                            </div>
+                            <input id="propertyValueSlider" type="range" min="150000" max="2500000" step="10000" value="650000" aria-label="Suwak ceny nieruchomości">
+                        </div>
+
+                        <!-- 10% vs 20% KNF Stamp Selector -->
+                        <div class="dp-box">
+                            <div class="dp-box-head">
+                                <span>Wymóg wkładu własnego (PL)</span>
+                                <span>Kliknij próg</span>
+                            </div>
+                            <div class="dp-tiles">
+                                <button id="applyDp10Btn" type="button" class="dp-tile">
+                                    <span class="dp-tile-top">
+                                        <span class="dp-tile-label">Min. 10%</span>
+                                        <span class="stamp stamp-warning">LTV 90%</span>
+                                    </span>
+                                    <strong id="dpMin10Amt" class="dp-tile-amount tabular-nums">65 000 zł</strong>
+                                    <span class="dp-tile-note">Wyższa marża lub dopłata za niski wkład</span>
+                                </button>
+
+                                <button id="applyDp20Btn" type="button" class="dp-tile is-selected">
+                                    <span class="dp-tile-top">
+                                        <span class="dp-tile-label">Opt. 20%</span>
+                                        <span class="stamp stamp-optimal">OPTYMALNY</span>
+                                    </span>
+                                    <strong id="dpOpt20Amt" class="dp-tile-amount tabular-nums">130 000 zł</strong>
+                                    <span class="dp-tile-note">Standard KNF, najlepsze marże</span>
+                                </button>
+                            </div>
+                            <p id="ltvGuidanceText" class="field-hint"></p>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="grid-2">
+                                <div>
+                                    <label for="downPaymentPctInput" class="micro-label">Wkład (%)</label>
+                                    <input id="downPaymentPctInput" type="number" min="0" max="90" step="0.5" value="20" class="input-box input-box-full-num tabular-nums">
+                                </div>
+                                <div>
+                                    <label for="downPaymentAmtInput" class="micro-label">Wkład (kwota)</label>
+                                    <input id="downPaymentAmtInput" type="number" min="0" max="9000000" step="5000" value="130000" class="input-box input-box-full-num tabular-nums">
+                                </div>
+                            </div>
+                            <input id="downPaymentSlider" type="range" min="0" max="60" step="1" value="20" aria-label="Suwak wkładu własnego w procentach">
+                            <div class="slider-ticks tabular-nums">
+                                <span>0%</span>
+                                <span>10% MIN</span>
+                                <span>20% OPT</span>
+                                <span>40%</span>
+                                <span>60%</span>
+                            </div>
+                        </div>
+
+                        <div class="derived-loan-bar">
+                            <span>Kwota kredytu (Cena − Wkład)</span>
+                            <strong id="derivedPrincipalLabel" class="tabular-nums">520 000 zł</strong>
+                        </div>
+
+                        <div class="field-group field-divider">
+                            <div class="field-row">
+                                <span class="label-with-tip">
+                                    <label for="hoaInput" class="field-label">Czynsz i utrzymanie (mies.)</label>
+                                    <span class="info-tip">
+                                        <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie czynszu administracyjnego">?</button>
+                                        <span class="info-tip-popover" role="tooltip">
+                                            Miesięczne opłaty za samo mieszkanie, które płacisz niezależnie od kredytu: czynsz do wspólnoty lub spółdzielni, fundusz remontowy, śmieci i zaliczki. Dla domu wpisz 0 zł lub szacowane koszty utrzymania.
+                                        </span>
+                                    </span>
+                                </span>
+                                <input id="hoaInput" type="number" min="0" max="10000" step="50" value="650" class="input-box input-box-w-md tabular-nums">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- § 02 Core Credit Parameters -->
+                <section class="ledger-section">
+                    <div class="ledger-head">
+                        <h2 class="ledger-index"><span>§02</span>Parametry kredytu</h2>
+                    </div>
+
+                    <div class="field-stack">
+                        <!-- Principal shown ONLY in "Gotówkowy / inny" mode (no duplicate in Mortgage mode!) -->
+                        <div class="field-group hidden" data-other-only>
+                            <div class="field-row">
+                                <label for="principalInput" class="field-label">Kwota pożyczki / kredytu</label>
+                                <input id="principalInput" type="number" min="5000" max="10000000" step="5000" value="520000" class="input-box input-box-w-lg tabular-nums">
+                            </div>
+                            <input id="principalSlider" type="range" min="10000" max="2000000" step="5000" value="520000" aria-label="Suwak kwoty kredytu">
+                        </div>
+
+                        <!-- Nominal Interest Rate -->
+                        <div class="field-group">
+                            <div class="field-row">
+                                <span class="label-with-tip">
+                                    <span class="field-label">Oprocentowanie</span>
+                                    <span class="info-tip">
+                                        <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie oprocentowania nominalnego">?</button>
+                                        <span class="info-tip-popover" role="tooltip">
+                                            To roczny procent z oferty banku, od którego liczona jest Twoja miesięczna rata (bank dzieli go przez 12). Może być stały np. na 5 lat albo zmienny (wskaźnik rynkowy + marża banku). Nie wpisuj tu RRSO — wyliczamy je automatycznie poniżej.
+                                        </span>
+                                    </span>
+                                </span>
+                                <div class="segmented" role="group" aria-label="Tryb oprocentowania">
+                                    <button id="rateModeSimpleBtn" type="button" class="seg-btn is-active" aria-pressed="true">Łączne</button>
+                                    <button id="rateModeSplitBtn" type="button" class="seg-btn" aria-pressed="false">Wsk. + Marża</button>
+                                </div>
+                            </div>
+
+                            <div id="rateSimpleWrap" class="field-group">
+                                <div class="field-row">
+                                    <label for="nominalRateInput" class="micro-label">Stawka roczna z oferty (%)</label>
+                                    <input id="nominalRateInput" type="number" min="0" max="30" step="0.05" value="6" class="input-box input-box-w-md tabular-nums">
+                                </div>
+                                <input id="nominalRateSlider" type="range" min="1" max="16" step="0.05" value="6" aria-label="Suwak oprocentowania nominalnego">
+                            </div>
+
+                            <div id="rateSplitWrap" class="hidden field-group">
+                                <div class="grid-2">
+                                    <div>
+                                        <label for="referenceRateInput" class="micro-label">POLSTR / WIBOR (%)</label>
+                                        <input id="referenceRateInput" type="number" min="0" max="20" step="0.05" value="3.8" class="input-box input-box-full-num tabular-nums">
+                                    </div>
+                                    <div>
+                                        <label for="bankMarginInput" class="micro-label">Marża banku (%)</label>
+                                        <input id="bankMarginInput" type="number" min="0" max="15" step="0.05" value="2.2" class="input-box input-box-full-num tabular-nums">
+                                    </div>
+                                </div>
+                                <p class="field-hint">Zmienna stopa = wskaźnik rynkowy (zależny od stóp NBP) + stała marża banku. Suma: <strong id="splitRateSumLabel" class="mono">6,00%</strong></p>
+                            </div>
+
+                            <p class="field-hint mono">
+                                Mies.: <strong id="monthlyRateLabel">0,500%</strong> ·
+                                Szac. RRSO: <strong id="inlineRrsoLabel">—</strong>
+                            </p>
+
+                            <!-- Official Monthly NBP Market Benchmark (auto-synced via GitHub Actions) -->
+                            <div id="nbpBenchBox" class="nbp-bench-box hidden" aria-label="Średnie rynkowe oprocentowanie NBP">
+                                <div class="nbp-bench-head">
+                                    <span class="label-with-tip">
+                                        <span id="nbpBenchPeriod" class="nbp-bench-title">ŚREDNIA NBP · —</span>
+                                        <span class="info-tip">
+                                            <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie średnich rynkowych NBP">?</button>
+                                            <span class="info-tip-popover" role="tooltip">
+                                                Oficjalne średnie oprocentowanie nowych umów w polskich bankach ze statystyk NBP (aktualizowane automatycznie co miesiąc). Pozwala od razu ocenić, czy oferta banku jest poniżej, czy powyżej średniej rynkowej.
+                                            </span>
+                                        </span>
+                                    </span>
+                                    <span id="nbpCompareStamp" class="stamp stamp-neutral tabular-nums">—</span>
+                                </div>
+                                <div id="nbpBenchButtons" class="preset-strip"></div>
+                                <p id="nbpBenchMeta" class="nbp-bench-meta mono tabular-nums">—</p>
+                            </div>
+                        </div>
+
+                        <!-- Loan Duration (Clean single control without duplicate badge) -->
+                        <div class="field-group field-divider">
+                            <div class="field-row">
+                                <label for="yearsInput" class="field-label">Okres spłaty (umowa)</label>
+                                <span class="input-unit-wrap">
+                                    <input id="yearsInput" type="number" min="1" max="35" step="1" value="25" class="input-box input-box-w-sm tabular-nums">
+                                    <span class="input-unit">LAT</span>
+                                </span>
+                            </div>
+                            <input id="yearsSlider" type="range" min="1" max="35" step="1" value="25" aria-label="Suwak okresu spłaty w latach">
+                            <div class="slider-ticks tabular-nums">
+                                <span>1R</span>
+                                <span>10L</span>
+                                <span>20L</span>
+                                <span>30L</span>
+                                <span>35L</span>
+                            </div>
+                        </div>
+
+                        <!-- Installment Type with Plain-Polish Dynamic Explanation -->
+                        <div class="field-group field-divider">
+                            <span class="label-with-tip">
+                                <span class="field-label">Rodzaj rat</span>
+                                <span class="info-tip">
+                                    <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Porównanie rat równych i malejących">?</button>
+                                    <span class="info-tip-popover" role="tooltip">
+                                        W <strong>ratach równych</strong> płacisz co miesiąc tyle samo — łatwiej dostać wyższy kredyt, ale łącznie oddajesz więcej odsetek. W <strong>ratach malejących</strong> pierwsze raty są wyraźnie wyższe, ale co miesiąc maleją i cały kredyt kosztuje mniej.
+                                    </span>
+                                </span>
+                            </span>
+                            <div class="segmented segmented-full" role="group" aria-label="Rodzaj rat kredytu">
+                                <button id="installmentEqualBtn" type="button" class="seg-btn is-active" aria-pressed="true">Raty równe</button>
+                                <button id="installmentDecreasingBtn" type="button" class="seg-btn" aria-pressed="false">Raty malejące</button>
+                            </div>
+                            <p id="installmentExplainText" class="explain-line"></p>
+                        </div>
+
+                        <!-- Start Date: Dual Polish Month + Year Selects (Zero Clipping!) -->
+                        <div class="field-group field-divider">
+                            <span class="field-label">Planowana data pierwszej raty</span>
+                            <div class="date-pair">
+                                <div>
+                                    <label class="sr-only" for="startMonthSelect">Miesiąc pierwszej raty</label>
+                                    <select id="startMonthSelect" class="select-compact"></select>
+                                </div>
+                                <div>
+                                    <label class="sr-only" for="startYearSelect">Rok pierwszej raty</label>
+                                    <select id="startYearSelect" class="select-compact tabular-nums"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- § 03 Overpayments -->
+                <section class="ledger-section">
+                    <div class="ledger-head">
+                        <div class="label-with-tip">
+                            <h2 class="ledger-index"><span>§03</span>Nadpłaty — droga do zera</h2>
+                            <span class="info-tip">
+                                <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie nadpłat kredytu">?</button>
+                                <span class="info-tip-popover" role="tooltip">
+                                    Dodatkowe pieniądze wpłacane ponad zwykłą ratę w całości zmniejszają Twój dług (kapitał). Bank nie pobiera od nich odsetek, więc każda nadpłacona złotówka oszczędza odsetki aż do końca kredytu.
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="field-stack">
+                        <div class="field-group">
+                            <span class="label-with-tip">
+                                <span class="field-label">Jak rozliczasz nadpłatę?</span>
+                                <span class="info-tip">
+                                    <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Różnica między stałą wpłatą a stałą nadpłatą">?</button>
+                                    <span class="info-tip-popover" role="tooltip">
+                                        W praktyce liczy się łączna kwota, jaką co miesiąc przelewasz. <strong>Stała łączna wpłata</strong> (skrócenie okresu albo obniżenie raty + dopłata różnicy bez aneksu) daje najszybszą spłatę; przy samej nadpłacie jednorazowej skraca okres. <strong>Stała nadpłata + niższa rata</strong> obniża łączny wydatek z każdym rokiem (a przy samej jednorazowej zostawia okres bez zmian).
+                                    </span>
+                                </span>
+                            </span>
+                            <div class="segmented segmented-full" role="group" aria-label="Sposób rozliczania nadpłat">
+                                <button id="strategyShortenBtn" type="button" class="seg-btn is-active" aria-pressed="true">Stała łączna wpłata</button>
+                                <button id="strategyReduceBtn" type="button" class="seg-btn" aria-pressed="false">Stała nadpłata + niższa rata</button>
+                            </div>
+                            <p id="strategyExplainText" class="explain-line"></p>
+                        </div>
+
+                        <div class="field-group">
+                            <div class="field-row">
+                                <label for="monthlyOverpaymentInput" class="field-label">Stała nadpłata miesięczna</label>
+                                <input id="monthlyOverpaymentInput" type="number" min="0" max="200000" step="100" value="0" class="input-box input-box-w-md tabular-nums">
+                            </div>
+                            <input id="monthlyOverpaymentSlider" type="range" min="0" max="20000" step="100" value="0" aria-label="Suwak stałej nadpłaty miesięcznej">
+                            <div class="slider-ticks tabular-nums">
+                                <span>0</span>
+                                <span>5 tys.</span>
+                                <span>10 tys.</span>
+                                <span>15 tys.</span>
+                                <span>20 tys.</span>
+                            </div>
+                            <div class="preset-strip">
+                                <button type="button" class="chip-btn" data-overpay-chip="0">0 zł</button>
+                                <button type="button" class="chip-btn" data-overpay-chip="500">+500</button>
+                                <button type="button" class="chip-btn" data-overpay-chip="1000">+1 000</button>
+                                <button type="button" class="chip-btn" data-overpay-chip="2500">+2 500</button>
+                                <button type="button" class="chip-btn" data-overpay-chip="5000">+5 000</button>
+                            </div>
+                        </div>
+
+                        <div class="field-group field-divider">
+                            <div class="field-row">
+                                <span class="field-label">Nadpłaty jednorazowe</span>
+                                <button id="addLumpSumBtn" type="button" class="btn-secondary btn-sm">+ Dodaj</button>
+                            </div>
+                            <div id="lumpSumList" class="field-stack"></div>
+                        </div>
+
+                        <div class="law-note">
+                            Prawo w Polsce: przy zmiennym oprocentowaniu po 3 latach (36 mies.) bank nie może pobierać prowizji za nadpłatę — jest całkowicie darmowa.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- § 04 Bank Fees & Insurances (Live Summary Stamp on Collapsed Header) -->
+                <details class="ledger-details">
+                    <summary class="ledger-summary">
+                        <span class="ledger-index"><span>§04</span>Prowizja i ubezpieczenia</span>
+                        <span class="summary-right">
+                            <span id="extraCostsSummaryBadge" class="stamp stamp-neutral tabular-nums">—</span>
+                            <svg class="details-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="square" d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="ledger-details-body field-stack">
+                        <div class="field-row">
+                            <span class="label-with-tip">
+                                <label for="commissionInput" class="field-label">Prowizja banku (%)</label>
+                                <span class="info-tip">
+                                    <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie prowizji banku">?</button>
+                                    <span class="info-tip-popover" role="tooltip">
+                                        Jednorazowa opłata „na start” za udzielenie kredytu (np. 1% z 500 tys. zł to 5 000 zł). Wiele banków daje 0% prowizji, jeśli założysz u nich konto i kupisz ubezpieczenie.
+                                    </span>
+                                </span>
+                            </span>
+                            <input id="commissionInput" type="number" min="0" max="15" step="0.1" value="0" class="input-box input-box-w-sm tabular-nums">
+                        </div>
+
+                        <div class="field-group field-divider">
+                            <div class="field-row">
+                                <span class="label-with-tip">
+                                    <label for="lifeInsModeSelect" class="field-label">Ubezp. na życie</label>
+                                    <span class="info-tip">
+                                        <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie ubezpieczenia na życie">?</button>
+                                        <span class="info-tip-popover" role="tooltip">
+                                            Polisa, której bank często wymaga w zamian za niższą marżę. W opcji „% salda” składka maleje z każdym miesiącem spłaty (np. 0,035% to 35 zł mies. za każde 100 tys. zł pozostałego długu).
+                                        </span>
+                                    </span>
+                                </span>
+                                <select id="lifeInsModeSelect" class="select-compact">
+                                    <option value="fixed">Kwota / mies.</option>
+                                    <option value="balance_pct" selected>% salda / mies.</option>
+                                </select>
+                            </div>
+                            <div id="lifeInsFixedWrap" class="hidden">
+                                <input id="lifeInsFixedInput" type="number" min="0" max="3000" step="10" value="120" class="input-box input-box-full-num tabular-nums" aria-label="Kwota ubezpieczenia na życie miesięcznie">
+                            </div>
+                            <div id="lifeInsBalanceWrap">
+                                <input id="lifeInsBalancePctInput" type="number" min="0" max="2" step="0.005" value="0.035" class="input-box input-box-full-num tabular-nums" aria-label="Stawka procentowa ubezpieczenia na życie od salda">
+                                <p class="field-hint mono">Maleje ze spłatą · 1. mies.: <strong id="lifeInsCalcLabel">—</strong></p>
+                            </div>
+                        </div>
+
+                        <div class="field-group field-divider" data-mortgage-only>
+                            <div class="field-row">
+                                <span class="label-with-tip">
+                                    <label for="homeInsModeSelect" class="field-label">Ubezp. nieruchomości</label>
+                                    <span class="info-tip">
+                                        <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie ubezpieczenia mieszkania">?</button>
+                                        <span class="info-tip-popover" role="tooltip">
+                                            Obowiązkowe ubezpieczenie murów mieszkania lub domu od pożaru i zalania (z wpisem banku na polisie). Zwykle kosztuje ok. 0,08% wartości nieruchomości rocznie — czyli ok. 500 zł/rok przy mieszkaniu za 650 tys. zł.
+                                        </span>
+                                    </span>
+                                </span>
+                                <select id="homeInsModeSelect" class="select-compact">
+                                    <option value="fixed">Kwota / rok</option>
+                                    <option value="property_pct" selected>% wartości / rok</option>
+                                    <option value="balance_pct">% salda / rok</option>
+                                </select>
+                            </div>
+                            <div id="homeInsFixedWrap" class="hidden">
+                                <input id="homeInsFixedInput" type="number" min="0" max="15000" step="50" value="520" class="input-box input-box-full-num tabular-nums" aria-label="Kwota ubezpieczenia nieruchomości rocznie">
+                            </div>
+                            <div id="homeInsPropertyWrap">
+                                <input id="homeInsPropertyPctInput" type="number" min="0" max="2" step="0.01" value="0.08" class="input-box input-box-full-num tabular-nums" aria-label="Stawka procentowa ubezpieczenia od wartości nieruchomości">
+                                <p class="field-hint">Zwykle ok. 0,08% wartości rocznie · <strong id="homeInsCalcLabel" class="mono">—</strong></p>
+                            </div>
+                            <div id="homeInsBalanceWrap" class="hidden">
+                                <input id="homeInsBalancePctInput" type="number" min="0" max="2" step="0.01" value="0.08" class="input-box input-box-full-num tabular-nums" aria-label="Stawka procentowa ubezpieczenia nieruchomości od salda">
+                                <p class="field-hint mono">1. rok: <strong id="homeInsBalanceCalcLabel">—</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- § 05 Polish Startup Cash (Live Summary Stamp on Collapsed Header) -->
+                <details id="startupCostsDetails" class="ledger-details" data-mortgage-only>
+                    <summary class="ledger-summary">
+                        <span class="ledger-index"><span>§05</span>Koszty na start (notariusz, PCC)</span>
+                        <span class="summary-right">
+                            <span id="startupSummaryBadge" class="stamp stamp-neutral tabular-nums">—</span>
+                            <svg class="details-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="square" d="M6 9l6 6 6-6"/>
+                            </svg>
+                        </span>
+                    </summary>
+                    <div class="ledger-details-body field-stack">
+                        <div class="field-group">
+                            <span class="label-with-tip">
+                                <label for="marketTypeSelect" class="micro-label label-inline">Rynek i podatek PCC</label>
+                                <span class="info-tip">
+                                    <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie podatku PCC">?</button>
+                                    <span class="info-tip-popover" role="tooltip">
+                                        Podatek od zakupu nieruchomości (2% ceny) płacony u notariusza. Nie płacisz go (0%), gdy kupujesz od dewelopera albo gdy kupujesz swoje pierwsze mieszkanie lub dom z rynku wtórnego.
+                                    </span>
+                                </span>
+                            </span>
+                            <select id="marketTypeSelect" class="select-compact input-box-full">
+                                <option value="primary">Pierwotny (deweloper — 0% PCC)</option>
+                                <option value="secondary_first" selected>Wtórny — 1. mieszkanie (0% PCC)</option>
+                                <option value="secondary_next">Wtórny — kolejne mieszkanie (2% PCC)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid-2">
+                            <div>
+                                <label for="appraisalFeeInput" class="micro-label">Operat / wycena</label>
+                                <input id="appraisalFeeInput" type="number" min="0" max="5000" step="100" value="600" class="input-box input-box-full-num tabular-nums">
+                            </div>
+                            <div>
+                                <label for="agencyPctInput" class="micro-label">Biuro nieruch. (%)</label>
+                                <input id="agencyPctInput" type="number" min="0" max="10" step="0.5" value="0" class="input-box input-box-full-num tabular-nums">
+                            </div>
+                        </div>
+
+                        <div class="breakdown-list">
+                            <div id="startupBreakdownList"></div>
+                            <div class="breakdown-total">
+                                <span>GOTÓWKA NA START</span>
+                                <span id="startupTotalCash" class="tabular-nums">—</span>
+                            </div>
+                        </div>
+
+                        <p class="field-hint">
+                            Pamiętaj, by poza gotówką na start zostawić rezerwę na wykończenie/remont oraz poduszkę na 3–6 rat.
+                        </p>
+                    </div>
+                </details>
+            </aside>
+
+            <!-- RIGHT SPREAD: Sticky Monumental Scoreboard + Budget Check + Save + Framed Plots -->
+            <section class="results-pane" aria-label="Wyniki obliczeń">
+
+                <!-- Monumental Architectural Scoreboard -->
+                <div class="scoreboard-sticky">
+                    <div class="hero-ledger">
+                        <article class="hero-cell hero-cell-rate">
+                            <div class="hero-kicker-row">
+                                <span id="kpiMonthlyRateTitle" class="hero-kicker">RATA MIESIĘCZNA (UMOWNA)</span>
+                                <span id="kpiDstiBadge" class="stamp stamp-optimal hidden tabular-nums"></span>
+                            </div>
+                            <p id="kpiMonthlyRate" class="hero-figure tabular-nums">—</p>
+                            <div id="kpiFullMonthlyBox" class="hero-allin-strip hidden">
+                                <div class="hero-allin-top">
+                                    <span id="kpiFullMonthlyLabel">PEŁNY KOSZT MIESIĘCZNY</span>
+                                    <strong id="kpiFullMonthlyValue" class="tabular-nums">—</strong>
+                                </div>
+                                <p id="kpiFullMonthlyBreakdown" class="hero-allin-sub tabular-nums">—</p>
+                            </div>
+                            <p id="kpiAllInMonthlyNote" class="hero-sub tabular-nums">—</p>
+                        </article>
+
+                        <article class="hero-cell hero-cell-zero">
+                            <span class="hero-kicker">CZAS DO ZERA · PEŁNA SPŁATA</span>
+                            <p id="kpiTimeToZero" class="hero-figure tabular-nums">—</p>
+                            <span id="kpiSavedTimeBadge" class="hero-tag-saved hidden tabular-nums"></span>
+                            <p id="kpiPayoffDate" class="hero-sub">Koniec spłaty: —</p>
+                        </article>
+                    </div>
+
+                    <div class="secondary-strip">
+                        <div class="metric-cell">
+                            <p class="metric-label">Suma odsetek</p>
+                            <p id="kpiTotalInterest" class="metric-value metric-value-accent tabular-nums">—</p>
+                            <p id="kpiInterestRatio" class="metric-sub tabular-nums">—</p>
+                        </div>
+                        <div class="metric-cell">
+                            <div class="metric-label">
+                                <span>Całkowity koszt</span>
+                                <span class="info-tip info-tip-right">
+                                    <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie RRSO i kosztu całkowitego">?</button>
+                                    <span class="info-tip-popover" role="tooltip">
+                                        <strong>Całkowity koszt</strong> to wszystko, co oddasz bankowi (pożyczona kwota + odsetki + prowizja + ubezpieczenia). <strong>RRSO</strong> zbiera te wszystkie koszty w jeden roczny procent — im niższe RRSO przy tym samym okresie, tym tańsza oferta banku.
+                                    </span>
+                                </span>
+                            </div>
+                            <p id="kpiTotalCost" class="metric-value tabular-nums">—</p>
+                            <p id="kpiRrsoLabel" class="metric-sub mono tabular-nums">RRSO —</p>
+                        </div>
+                        <div class="metric-cell">
+                            <p class="metric-label">Oszczędność</p>
+                            <p id="kpiSavedTotal" class="metric-value metric-value-pine tabular-nums">—</p>
+                            <p id="kpiSavedSub" class="metric-sub">—</p>
+                        </div>
+                        <button id="kpiFourthCard" type="button" class="metric-cell metric-cell-clickable" title="Kliknij, aby rozwinąć rozbicie kosztów na start">
+                            <span id="kpiFourthLabel" class="metric-label">Gotówka na start</span>
+                            <span id="kpiFourthValue" class="metric-value metric-block tabular-nums">—</span>
+                            <span id="kpiFourthSub" class="metric-sub metric-block tabular-nums">—</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Prominent Household Net Income Budget Safety Panel -->
+                <div class="budget-panel" aria-label="Test bezpieczeństwa budżetu domowego">
+                    <div class="budget-panel-top">
+                        <div>
+                            <div class="label-with-tip">
+                                <span class="plot-kicker label-inline">TEST BUDŻETU DOMOWEGO · ILE ZOSTAJE NA ŻYCIE</span>
+                                <span class="info-tip">
+                                    <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie testu budżetu">?</button>
+                                    <span class="info-tip-popover" role="tooltip">
+                                        Wpisz, ile miesięcznie wpływa Wam na konto <strong>na rękę (netto)</strong>. Bezpiecznie jest wtedy, gdy sama rata nie przekracza <strong>30%</strong> dochodu. Powyżej <strong>40%</strong> budżet ma mało zapasu, gdyby raty wzrosły.
+                                    </span>
+                                </span>
+                            </div>
+                            <label for="netIncomeInput" class="budget-panel-title">Ile zarabiacie łącznie netto miesięcznie?</label>
+                        </div>
+
+                        <div class="budget-input-cluster">
+                            <input id="netIncomeInput" type="number" min="0" max="500000" step="500" placeholder="np. 12 000" class="input-box input-box-w-lg tabular-nums">
+                            <span class="input-unit">NETTO / M</span>
+                        </div>
+                    </div>
+
+                    <div class="budget-chips-row">
+                        <span class="micro-label label-inline">Szybki wybór:</span>
+                        <button type="button" class="chip-btn" data-income-chip="8000">8 tys.</button>
+                        <button type="button" class="chip-btn" data-income-chip="12000">12 tys.</button>
+                        <button type="button" class="chip-btn" data-income-chip="16000">16 tys.</button>
+                        <button type="button" class="chip-btn" data-income-chip="20000">20 tys.</button>
+                        <button type="button" class="chip-btn" data-income-chip="0">Wyczyść</button>
+                    </div>
+
+                    <div id="budgetResultBox" class="budget-result-box hidden">
+                        <div class="budget-result-stats">
+                            <div>
+                                <span class="micro-label">Zostaje na życie (po racie, nadpłacie, polisach i czynszu)</span>
+                                <strong id="budgetLeftoverValue" class="budget-leftover tabular-nums">—</strong>
+                            </div>
+                            <div class="text-right">
+                                <span class="micro-label">Obciążenie dochodu (z nadpłatą)</span>
+                                <strong id="budgetRatioSummary" class="mono tabular-nums">—</strong>
+                            </div>
+                        </div>
+                        <div class="budget-gauge-track" aria-hidden="true">
+                            <div id="budgetGaugeCore" class="budget-gauge-fill" style="width: 0%"></div>
+                            <div id="budgetGaugeOverpay" class="budget-gauge-overpay" style="width: 0%"></div>
+                            <div class="budget-marker budget-marker-30" title="30% — bezpieczny próg"></div>
+                            <div class="budget-marker budget-marker-40" title="40% — granica komfortu"></div>
+                        </div>
+                        <div class="slider-ticks tabular-nums">
+                            <span>0%</span>
+                            <span>30% BEZPIECZNIE</span>
+                            <span>40% GRANICA</span>
+                            <span>100%</span>
+                        </div>
+                        <p id="budgetLegendLine" class="budget-legend-line hidden mono tabular-nums"></p>
+                    </div>
+                </div>
+
+                <!-- Quick Save to Comparator Bar -->
+                <div class="save-strip" aria-label="Zapisz ofertę do porównywarki">
+                    <label class="sr-only" for="scenarioNameInput">Nazwa oferty lub nieruchomości</label>
+                    <input id="scenarioNameInput" type="text" maxlength="70" placeholder="Nazwij ofertę lub mieszkanie, np. Bank A 5,95% lub Mokotów 650 tys.…" class="save-input">
+
+                    <label class="sr-only" for="scenarioTagSelect">Kategoria scenariusza</label>
+                    <select id="scenarioTagSelect" class="save-select">
+                        <option value="Oferta banku">Oferta banku</option>
+                        <option value="Nieruchomość">Nieruchomość</option>
+                        <option value="Strategia nadpłat">Strategia nadpłat</option>
+                        <option value="Wkład własny">Wkład własny</option>
+                    </select>
+
+                    <button id="saveScenarioBtn" type="button" class="btn-primary">+ Zapisz ofertę</button>
+                </div>
+                <div id="savedCountHint" class="save-hint-bar hidden"></div>
+
+                <!-- Google AdSense Slot #1 -->
+                <div class="ad-slot ad-slot-inline" data-ad-slot-key="topBanner" aria-label="Miejsce reklamowe">
+                    <span class="ad-label">REKLAMA · GOOGLE ADSENSE (SLOT 1)</span>
+                    <p class="ad-placeholder-text">Responsywny baner poziomy (aktywacja w <code>js/constants.js</code>)</p>
+                </div>
+
+                <!-- Open Analytical Canvas: All Plots & Tables Directly Visible -->
+                <div class="analysis-panel">
+                    <nav class="section-jump-bar" aria-label="Szybkie przejście do wykresów i tabel">
+                        <span class="jump-label">Skocz do:</span>
+                        <a href="#plateBalance" class="jump-link">01 Saldo długu</a>
+                        <a href="#plateBreakdown" class="jump-link">02 Struktura raty</a>
+                        <a href="#plateRent" class="jump-link" data-mortgage-only>03 Kredyt vs Najem</a>
+                        <a href="#plateInflation" class="jump-link">04 Inflacja</a>
+                        <a href="#plateStress" class="jump-link">05 Stress test</a>
+                        <a href="#plateSchedule" class="jump-link">06 Harmonogram</a>
+                    </nav>
+
+                    <!-- Plate 1: Debt Payoff Balance Curve -->
+                    <section id="plateBalance" class="plot-plate">
+                        <div class="chart-head">
+                            <div>
+                                <span class="plot-kicker">WYKRES 01 · SALDO DŁUGU</span>
+                                <h3 class="chart-title">Krzywa zejścia długu do zera</h3>
+                                <p class="field-hint">Ile kapitału zostaje do spłaty po każdym roku — porównanie umowy bazowej z Twoimi nadpłatami.</p>
+                            </div>
+                        </div>
+                        <div class="chart-canvas-wrap chart-canvas-wrap-sm">
+                            <canvas id="balanceChart" role="img" aria-label="Wykres spadku salda zadłużenia w czasie"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Plate 2: Capital vs Interest Breakdown -->
+                    <section id="plateBreakdown" class="plot-plate">
+                        <div class="chart-head">
+                            <div>
+                                <span class="plot-kicker">WYKRES 02 · KAPITAŁ VS ODSETKI</span>
+                                <h3 class="chart-title">Z czego składa się Twoja rata?</h3>
+                                <p id="breakdownHintText" class="field-hint">Na początku spłacasz głównie odsetki banku; z czasem (i dzięki nadpłatom) rośnie udział kapitału.</p>
+                            </div>
+                            <div class="chart-controls-right">
+                                <div id="monthlyWindowWrap" class="window-pager hidden">
+                                    <button id="monthlyPrevBtn" type="button" class="btn-secondary btn-sm">‹ Poprz.</button>
+                                    <span id="monthlyWindowLabel" class="tabular-nums">Lata 1–10</span>
+                                    <button id="monthlyNextBtn" type="button" class="btn-secondary btn-sm">Nast. ›</button>
+                                </div>
+                                <div class="segmented" role="group" aria-label="Skala czasu wykresu struktury">
+                                    <button type="button" class="seg-btn is-active" data-view-mode="yearly" aria-pressed="true">Rocznie</button>
+                                    <button type="button" class="seg-btn" data-view-mode="monthly" aria-pressed="false">Miesięcznie</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="kpiPaymentTrajectory" class="trajectory-strip hidden tabular-nums"></div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="breakdownChart" role="img" aria-label="Wykres słupkowy struktury rat: kapitał i odsetki"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Plate 3: Mortgage vs Rent (Mortgage Mode Only) -->
+                    <section id="plateRent" class="plot-plate" data-mortgage-only>
+                        <div class="chart-head">
+                            <div>
+                                <span class="plot-kicker">WYKRES 03 · KREDYT PO NADPŁATACH VS NAJEM</span>
+                                <div class="label-with-tip">
+                                    <h3 class="chart-title">Kiedy własne mieszkanie kosztuje mniej niż najem?</h3>
+                                    <span class="info-tip info-tip-right">
+                                        <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie wykresu Kredyt vs Najem">?</button>
+                                        <span class="info-tip-popover" role="tooltip">
+                                            Sprawdzasz prosty scenariusz: nadpłacasz kredyt przez kilka lat, a potem przestajesz nadpłacać i prosisz bank o przeliczenie niższej raty do końca umowy. Wykres pokazuje, po ilu latach łączny koszt mieszkania (rata + polisy + czynsz) spadnie poniżej dzisiejszego czynszu najmu.
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="rent-controls-col">
+                                <div class="field-row">
+                                    <label for="rentInput" class="micro-label label-inline">Czynsz najmu:</label>
+                                    <input id="rentInput" type="number" min="0" max="50000" step="100" value="3500" class="input-box input-box-w-md tabular-nums">
+                                </div>
+                                <label class="inline-check-label">
+                                    <input id="indexRentInflationCheck" type="checkbox">
+                                    <span>Waloryzuj najem o inflację (<span id="rentInflationPctBadge" class="mono tabular-nums">2,5%</span>/rok)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="rent-kpi-strip">
+                            <div class="rent-kpi-box">
+                                <p>Próg opłacalności (kredyt ≤ najem)</p>
+                                <strong id="rentBreakeven" class="text-success tabular-nums">—</strong>
+                            </div>
+                            <div class="rent-kpi-box">
+                                <p>Koszt po 5 latach nadpłat</p>
+                                <strong id="recast5y" class="tabular-nums">—</strong>
+                            </div>
+                            <div class="rent-kpi-box">
+                                <p>Stałe koszty własności</p>
+                                <strong id="monthlyOwnershipExtras" class="tabular-nums">—</strong>
+                            </div>
+                        </div>
+
+                        <div class="chart-canvas-wrap">
+                            <canvas id="recastChart" role="img" aria-label="Wykres porównania miesięcznego kosztu kredytu po nadpłatach z najmem"></canvas>
+                        </div>
+                    </section>
+
+                    <!-- Plate 4: Inflation & Real Purchasing Power Cost -->
+                    <section id="plateInflation" class="plot-plate">
+                        <div class="chart-head">
+                            <div>
+                                <span class="plot-kicker">WYKRES 04 · INFLACJA I REALNY KOSZT W DZISIEJSZYCH ZŁ</span>
+                                <div class="label-with-tip">
+                                    <h3 class="chart-title">Ile realnie będzie „ważyć” Twoja rata w przyszłości?</h3>
+                                    <span class="info-tip info-tip-right">
+                                        <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie realnego kosztu i inflacji">?</button>
+                                        <span class="info-tip-popover" role="tooltip">
+                                            Inflacja co roku zmniejsza siłę nabywczą pieniądza — 3 000 zł za 15 lat kupi mniej niż 3 000 zł dziś. Wykres przelicza przyszłe raty oraz cały koszt kredytu na <strong>dzisiejsze złotówki</strong>, dzieląc je przez <code>(1 + inflacja)^lata</code>.
+                                        </span>
+                                    </span>
+                                </div>
+                                <p class="field-hint">Domyślnie przyjęto oficjalny cel inflacyjny NBP (2,5% rocznie). Przesuń suwak, aby sprawdzić inne scenariusze.</p>
+                            </div>
+                            <div class="inflation-control-box">
+                                <div class="field-row">
+                                    <label for="inflationInput" class="micro-label label-inline">Śr. inflacja (%/rok):</label>
+                                    <input id="inflationInput" type="number" min="0" max="15" step="0.1" value="2.5" class="input-box input-box-w-sm tabular-nums">
+                                </div>
+                                <input id="inflationSlider" type="range" min="0" max="8" step="0.1" value="2.5" aria-label="Suwak zakładanej średniej inflacji rocznej">
+                                <div class="preset-strip">
+                                    <button type="button" class="chip-btn" data-inflation-chip="0">0%</button>
+                                    <button type="button" class="chip-btn" data-inflation-chip="2.5">2,5% Cel NBP</button>
+                                    <button type="button" class="chip-btn" data-inflation-chip="3.5">3,5%</button>
+                                    <button type="button" class="chip-btn" data-inflation-chip="5">5%</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rent-kpi-strip">
+                            <div class="rent-kpi-box">
+                                <p>Realny koszt kredytu (dzisiejsze zł)</p>
+                                <strong id="inflRealTotalCost" class="text-success tabular-nums">—</strong>
+                                <span id="inflRealTotalSub" class="kpi-box-sub tabular-nums">—</span>
+                            </div>
+                            <div class="rent-kpi-box">
+                                <p id="inflCheckpointLabel">Realna wpłata po 10 latach</p>
+                                <strong id="inflCheckpointValue" class="tabular-nums">—</strong>
+                                <span id="inflCheckpointSub" class="kpi-box-sub tabular-nums">—</span>
+                            </div>
+                            <div class="rent-kpi-box">
+                                <p>Realna wpłata pod koniec spłaty</p>
+                                <strong id="inflFinalValue" class="tabular-nums">—</strong>
+                                <span id="inflFinalSub" class="kpi-box-sub tabular-nums">—</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-canvas-wrap">
+                            <canvas id="inflationChart" role="img" aria-label="Wykres porównania nominalnej i realnej wartości raty po uwzględnieniu inflacji"></canvas>
+                        </div>
+
+                        <p id="inflationInsightNote" class="explain-line"></p>
+                    </section>
+
+                    <!-- Plate 5: Stress Test -->
+                    <section id="plateStress" class="plot-plate">
+                        <div class="chart-head">
+                            <div>
+                                <span class="plot-kicker">ANALIZA 05 · STRESS TEST STÓP</span>
+                                <div class="label-with-tip">
+                                    <h3 class="chart-title">Odporność budżetu na zmianę oprocentowania</h3>
+                                    <span class="info-tip info-tip-right">
+                                        <button type="button" class="info-tip-btn" aria-expanded="false" aria-label="Wyjaśnienie stress testu">?</button>
+                                        <span class="info-tip-popover" role="tooltip">
+                                            Sprawdź, co stanie się z Twoją ratą, jeśli za kilka lat oprocentowanie będzie wyższe (np. po zakończeniu 5-letniej stałej stopy lub po podwyżkach stóp NBP). Gdy wpiszesz dochód netto wyżej, tabela pokaże też, jaki % zarobków pochłonie wyższa rata.
+                                        </span>
+                                    </span>
+                                </div>
+                                <p class="field-hint">Bezpieczny bufor to taki, przy którym nawet scenariusz +2 p.p. nie zagraża Twojemu budżetowi.</p>
+                            </div>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="data-table tabular-nums">
+                                <thead>
+                                    <tr>
+                                        <th>Scenariusz</th>
+                                        <th>Oprocentowanie</th>
+                                        <th class="text-right">Rata bazowa</th>
+                                        <th class="text-right">Zmiana raty</th>
+                                        <th>Czas do zera</th>
+                                        <th class="text-right">Suma odsetek</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="stressTestBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Plate 6: Amortization Schedule -->
+                    <section id="plateSchedule" class="plot-plate">
+                        <div class="chart-head">
+                            <div>
+                                <span class="plot-kicker">TABELA 06 · HARMONOGRAM SPŁAT</span>
+                                <h3 class="chart-title">Pełny harmonogram spłat</h3>
+                                <p class="field-hint">Dokładne rozbicie każdej wpłaty na kapitał, nadpłatę, odsetki i pozostały dług.</p>
+                            </div>
+                            <div class="chart-controls-right">
+                                <div class="segmented" role="group" aria-label="Skala czasu harmonogramu">
+                                    <button type="button" class="seg-btn is-active" data-view-mode="yearly" aria-pressed="true">Rocznie</button>
+                                    <button type="button" class="seg-btn" data-view-mode="monthly" aria-pressed="false">Miesięcznie</button>
+                                </div>
+                                <button id="exportScheduleCsvBtn" type="button" class="btn-secondary btn-sm">Eksport CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-scroll table-scroll-tall">
+                            <table class="data-table tabular-nums">
+                                <thead>
+                                    <tr>
+                                        <th>Okres</th>
+                                        <th class="text-right">Wpłata</th>
+                                        <th class="text-right">Kapitał</th>
+                                        <th class="text-right">Nadpłata</th>
+                                        <th class="text-right">Odsetki</th>
+                                        <th>Proporcja</th>
+                                        <th class="text-right">Saldo długu</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="scheduleBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </div>
+
+        <!-- FULL-WIDTH MONOGRAPH COMPARATOR -->
+        <section id="porownywarka" class="section-block monograph-frame" aria-labelledby="comparatorHeading">
+            <div class="section-header">
+                <div>
+                    <span class="section-kicker">Zestawienie wariantów · Zapis lokalny w przeglądarce</span>
+                    <h2 id="comparatorHeading" class="section-title">
+                        Porównywarka ofert i nieruchomości
+                        <span id="compareCountBadge" class="stamp stamp-neutral tabular-nums">0 / 10</span>
+                    </h2>
+                    <p class="section-subtitle">
+                        Porównuj oferty różnych banków (np. niższa stopa vs 0% prowizji), różne progi wkładu własnego albo alternatywne mieszkania.
+                    </p>
+                </div>
+                <div class="row-actions">
+                    <button id="exportComparatorCsvBtn" type="button" class="btn-secondary btn-sm">Eksport CSV</button>
+                    <button id="clearScenariosBtn" type="button" class="btn-danger-xs">Wyczyść</button>
+                </div>
+            </div>
+
+            <div id="comparatorEmptyState" class="comparator-empty">
+                <h3>Zapisz pierwszą ofertę, aby rozpocząć porównanie</h3>
+                <p>
+                    1. Zapisz aktualnie ustawiony kredyt jako punkt odniesienia. 2. Zmień parametry innego banku lub mieszkania w kalkulatorze i dodaj kolejny wariant — RataZero wskaże najniższą ratę, najszybszą spłatę i różnice w kosztach.
+                </p>
+                <button id="saveFirstScenarioBtn" type="button" class="btn-primary">+ Zapisz obecne wyliczenie jako 1. ofertę</button>
+            </div>
+
+            <div id="comparatorContent" class="hidden field-stack">
+                <div id="comparatorWinners" class="winners-grid"></div>
+
+                <div class="table-scroll">
+                    <table class="data-table tabular-nums">
+                        <thead>
+                            <tr>
+                                <th>Scenariusz</th>
+                                <th class="text-right">Kredyt / Start</th>
+                                <th class="text-right">Stopa / RRSO</th>
+                                <th class="text-right">Rata miesięczna</th>
+                                <th>Czas do zera</th>
+                                <th class="text-right">Całkowity koszt</th>
+                                <th class="text-right">Akcje</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparatorBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="plot-plate comparator-chart-plate">
+                    <div class="chart-head">
+                        <div>
+                            <span class="plot-kicker">WYKRES PORÓWNAWCZY · KOSZT CAŁKOWITY</span>
+                            <h3 class="chart-title">Rozbicie kosztu zapisanych ofert</h3>
+                            <p class="field-hint">Zestawienie pożyczonego kapitału, sumy odsetek oraz prowizji i ubezpieczeń bankowych.</p>
+                        </div>
+                    </div>
+                    <div class="chart-canvas-wrap chart-canvas-wrap-sm">
+                        <canvas id="comparatorChart" role="img" aria-label="Wykres porównania całkowitych kosztów zapisanych ofert kredytowych"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google AdSense Slot #2 -->
+        <div class="section-block ad-slot ad-slot-framed" data-ad-slot-key="inContent" aria-label="Miejsce reklamowe">
+            <span class="ad-label">REKLAMA · GOOGLE ADSENSE (SLOT 2)</span>
+            <p class="ad-placeholder-text">Miejsce śródtekstowe między porównywarką a poradnikiem</p>
+        </div>
+
+        <!-- Editorial Broadsheet Guide Strip -->
+        <section class="section-block" aria-labelledby="guideHeading">
+            <div class="section-header section-header-plain">
+                <div>
+                    <span class="section-kicker">Kompendium kredytobiorcy</span>
+                    <h2 id="guideHeading" class="section-title">Cztery decyzje, które zmieniają koszt kredytu</h2>
+                </div>
+                <a href="poradnik.html" class="btn-secondary btn-sm">Pełny poradnik →</a>
+            </div>
+
+            <div class="guide-columns">
+                <article class="guide-col">
+                    <span class="guide-num">I.</span>
+                    <h3>Wkład własny: 10% czy 20%?</h3>
+                    <p>Optymalny próg w Polsce to 20% ceny nieruchomości. Niższy wkład (10%) zwykle oznacza wyższą marżę albo ubezpieczenie niskiego wkładu i znacznie wyższe odsetki.</p>
+                    <a href="poradnik.html#wklad-wlasny">Czytaj →</a>
+                </article>
+                <article class="guide-col">
+                    <span class="guide-num">II.</span>
+                    <h3>POLSTR, WIBOR i stała stopa</h3>
+                    <p>Nowe umowy przechodzą na wskaźnik POLSTR. Okresowo stałe oprocentowanie (5 lat) daje pełną przewidywalność raty.</p>
+                    <a href="poradnik.html#polstr-wibor">Czytaj →</a>
+                </article>
+                <article class="guide-col">
+                    <span class="guide-num">III.</span>
+                    <h3>Nadpłata skracająca okres</h3>
+                    <p>Każda nadpłata obniża kapitał, od którego bank nalicza odsetki. Po 36 mies. nadpłata kredytu zmiennego jest bezpłatna.</p>
+                    <a href="poradnik.html#nadplaty">Czytaj →</a>
+                </article>
+                <article class="guide-col">
+                    <span class="guide-num">IV.</span>
+                    <h3>Ukryta gotówka na start</h3>
+                    <p>Taksa notarialna, wpisy KW (419 zł), operat i ew. 2% PCC (0% dla pierwszego mieszkania z rynku wtórnego) muszą być poza wkładem.</p>
+                    <a href="poradnik.html#koszty-start">Czytaj →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="section-block" aria-labelledby="faqHeading">
+            <div class="section-header section-header-plain">
+                <div>
+                    <span class="section-kicker">Pytania i odpowiedzi</span>
+                    <h2 id="faqHeading" class="section-title">Najczęstsze wątpliwości</h2>
+                </div>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Czym różni się oprocentowanie nominalne od RRSO?</summary>
+                    <p>Bank nalicza miesięczne odsetki od <strong>oprocentowania nominalnego</strong> (wskaźnik POLSTR/WIBOR + marża lub stopa stała, podzielone przez 12). <strong>RRSO</strong> to roczny wskaźnik porównawczy, który uwzględnia również prowizję, obowiązkowe polisy, operat oraz kapitalizację. RataZero wylicza ratę z oprocentowania nominalnego, a RRSO podaje osobno — bez podwójnego liczenia kosztów.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Dlaczego 20% wkładu własnego jest w Polsce optymalne?</summary>
+                    <p>Rekomendacja S KNF wyznacza docelowy wkład własny na 20% wartości nieruchomości. Osiągnięcie tego progu otwiera dostęp do ofert wszystkich banków bez dopłat za niski wkład i wyraźnie obniża pożyczany kapitał, od którego przez 20–30 lat naliczane są odsetki.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Czy moje dane z kalkulatora i porównywarki są wysyłane na serwer?</summary>
+                    <p>Nie. RataZero działa w 100% lokalnie w Twojej przeglądarce — zapisane oferty trafiają wyłącznie do <code>localStorage</code> na Twoim urządzeniu.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Co z ubezpieczeniem pomostowym do czasu wpisu hipoteki?</summary>
+                    <p>Od września 2022 r. na mocy Ustawy o kredycie hipotecznym banki w Polsce muszą zwrócić pobrane koszty pomostowe lub zaliczyć je na poczet spłaty kapitału po wpisie hipoteki do księgi wieczystej, dlatego w długim horyzoncie nie powiększają one trwale kosztu kredytu.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- Google AdSense Slot #3 (Bottom Banner above footer) -->
+        <div class="section-block ad-slot ad-slot-framed" data-ad-slot-key="bottomBanner" aria-label="Miejsce reklamowe">
+            <span class="ad-label">REKLAMA · GOOGLE ADSENSE (SLOT 3 · BANER DOLNY)</span>
+            <p class="ad-placeholder-text">Responsywny baner nad stopką — zero przeszkadzania podczas obliczeń</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-top">
+                <a class="brand-link" href="index.html">
+                    <img class="brand-logo" src="assets/favicon.svg" alt="" aria-hidden="true" width="26" height="26">
+                    <span class="brand-name">RataZero</span>
+                </a>
+                <nav class="footer-links" aria-label="Linki prawne i informacyjne">
+                    <a href="poradnik.html">Poradnik</a>
+                    <a href="o-serwisie.html">Metodologia</a>
+                    <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+                    <a href="regulamin.html">Regulamin</a>
+                    <button id="openConsentBtn" type="button" class="footer-link-btn">Prywatność</button>
+                </nav>
+            </div>
+            <p class="footer-disclaimer">
+                © 2026 RataZero. Kalkulacje, harmonogramy, szacunki RRSO oraz opłat okołokredytowych mają charakter wyłącznie poglądowy i nie stanowią oferty handlowej w rozumieniu art. 66 Kodeksu cywilnego ani doradztwa finansowego. Ostateczne warunki określa umowa zawarta z bankiem.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Privacy Notice -->
+    <div id="consentBanner" class="consent-banner hidden" role="dialog" aria-live="polite" aria-label="Informacja o prywatności i plikach cookies">
+        <p class="consent-text">
+            <strong>Prywatność:</strong> Twoje kalkulacje i porównywarka zapisują się wyłącznie lokalnie (<code>localStorage</code>). W przyszłości serwis może wyświetlać reklamy Google AdSense za Twoją zgodą RODO.
+            <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="regulamin.html">Regulamin</a>.
+        </p>
+        <button id="consentAcceptBtn" type="button" class="btn-primary btn-sm">Rozumiem</button>
+    </div>
+
+    <div id="toastNotification" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
