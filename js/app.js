@@ -16,6 +16,12 @@
     const S = global.RataZeroStorage;
     const Charts = global.RataZeroCharts;
 
+    function trackUiEvent(eventName, params) {
+        if (global.RataZeroAnalytics && typeof global.RataZeroAnalytics.trackEvent === 'function') {
+            global.RataZeroAnalytics.trackEvent(eventName, params);
+        }
+    }
+
     // --- Application state ---
 
     const state = {
@@ -375,6 +381,7 @@
                 state.inputs.nominalRate = rateVal;
                 syncControlsFromState();
                 commitFullUpdate();
+                trackUiEvent('apply_nbp_rate', { loan_type: state.inputs.loanType });
                 showToast('Podstawiono średnią rynkową NBP: ' + M.formatPercent(rateVal, 2));
             });
         });
@@ -1342,6 +1349,10 @@
         S.saveScenarios(state.scenarios);
         nameInput.value = '';
         renderComparator();
+        trackUiEvent('save_scenario', {
+            loan_type: state.inputs.loanType,
+            category: scenario.tag
+        });
         showToast('Dodano "' + scenario.name + '" do porównywarki.');
     }
 
@@ -1402,27 +1413,6 @@
                 // AdSense initializes asynchronously
             }
         });
-    }
-
-    function initConsentNotice() {
-        const banner = byId('consentBanner');
-        if (!banner) return;
-        if (C.ADS_CONFIG.enabled && !S.isConsentNoticeDismissed()) {
-            banner.classList.remove('hidden');
-        }
-        const acceptBtn = byId('consentAcceptBtn');
-        if (acceptBtn) {
-            acceptBtn.addEventListener('click', function onAccept() {
-                S.dismissConsentNotice();
-                banner.classList.add('hidden');
-            });
-        }
-        const reopenBtn = byId('openConsentBtn');
-        if (reopenBtn) {
-            reopenBtn.addEventListener('click', function onReopen() {
-                banner.classList.remove('hidden');
-            });
-        }
     }
 
     // --- Event bindings ---
@@ -1509,6 +1499,10 @@
 
         byId('printPdfBtn').addEventListener('click', function onPrintPdf() {
             preparePrintReport();
+            trackUiEvent('print_pdf', {
+                loan_type: state.inputs.loanType,
+                scenarios_count: state.scenarios.length
+            });
             global.print();
         });
 
@@ -1526,6 +1520,7 @@
             state.inputs.principal = dp.loanAmount;
             syncControlsFromState();
             commitFullUpdate();
+            trackUiEvent('switch_loan_type', { loan_type: C.LOAN_TYPES.MORTGAGE });
         });
 
         byId('loanTypeOtherBtn').addEventListener('click', function onOther() {
@@ -1535,6 +1530,7 @@
             }
             syncControlsFromState();
             commitFullUpdate();
+            trackUiEvent('switch_loan_type', { loan_type: C.LOAN_TYPES.OTHER });
         });
 
         // Clickable "Gotówka na start" card jumps to §05 breakdown
@@ -1822,6 +1818,7 @@
         byId('indexRentInflationCheck').addEventListener('change', function onIndexRent(e) {
             state.inputs.indexRentWithInflation = Boolean(e.target.checked);
             commitFullUpdate();
+            trackUiEvent('toggle_rent_inflation', { enabled: state.inputs.indexRentWithInflation });
         });
 
         function applyInflation(val, fromSlider) {
@@ -1920,6 +1917,7 @@
                 ];
             });
             downloadCsv('ratazero_porownanie_ofert.csv', headers, rows);
+            trackUiEvent('export_csv', { source: 'comparator' });
         });
 
         byId('exportScheduleCsvBtn').addEventListener('click', function onExportSched() {
@@ -1938,6 +1936,7 @@
                 ];
             });
             downloadCsv('ratazero_harmonogram_splat.csv', headers, rows);
+            trackUiEvent('export_csv', { source: 'schedule' });
         });
     }
 
@@ -1967,7 +1966,6 @@
         commitFullUpdate();
         renderComparator();
         initAdSlots();
-        initConsentNotice();
     }
 
     document.addEventListener('DOMContentLoaded', init);

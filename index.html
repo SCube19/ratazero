@@ -56,6 +56,7 @@
     <script defer src="js/math.js"></script>
     <script defer src="js/storage.js"></script>
     <script defer src="js/charts.js"></script>
+    <script defer src="js/analytics.js"></script>
     <script defer src="js/app.js"></script>
 
     <script type="application/ld+json">
@@ -1211,13 +1212,16 @@
         </div>
     </footer>
 
-    <!-- Privacy Notice -->
-    <div id="consentBanner" class="consent-banner hidden" role="dialog" aria-live="polite" aria-label="Informacja o prywatności i plikach cookies">
+    <!-- Privacy & Analytics Consent Banner (RODO / Consent Mode v2) -->
+    <div id="consentBanner" class="consent-banner hidden" role="dialog" aria-live="polite" aria-label="Ustawienia prywatności i analityki">
         <p class="consent-text">
-            <strong>Prywatność:</strong> Twoje kalkulacje i porównywarka zapisują się wyłącznie lokalnie (<code>localStorage</code>). W przyszłości serwis może wyświetlać reklamy Google AdSense za Twoją zgodą RODO.
+            <strong>Prywatność i statystyki:</strong> Twoje wyliczenia zapisują się wyłącznie lokalnie (<code>localStorage</code>) i nigdy nie trafiają na serwer. Za Twoją zgodą możemy zliczać anonimowe statystyki odwiedzin (Google Analytics 4), aby rozwijać kalkulator.
             <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="regulamin.html">Regulamin</a>.
         </p>
-        <button id="consentAcceptBtn" type="button" class="btn-primary btn-sm">Rozumiem</button>
+        <div class="consent-actions">
+            <button id="consentRejectBtn" type="button" class="btn-secondary btn-sm">Tylko niezbędne</button>
+            <button id="consentAcceptBtn" type="button" class="btn-primary btn-sm">Akceptuj analitykę</button>
+        </div>
     </div>
 
     <div id="toastNotification" class="toast" role="status" aria-live="polite"></div>

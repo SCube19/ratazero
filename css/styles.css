@@ -2385,6 +2385,14 @@ details[open] .details-chevron {
     line-height: 1.5;
 }
 
+.consent-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
 .toast {
     position: fixed;
     right: 20px;

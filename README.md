@@ -32,6 +32,11 @@ Aby włączyć automatyczne commity w swoim repozytorium GitHub:
 4. Wypchnij repozytorium na GitHub i włącz **Settings → Pages → Deploy from a branch (`main` / `/ (root)`)**.
 5. Podłącz własną domenę (np. `.pl`) — wymagane do akceptacji Google AdSense — i zaznacz **Enforce HTTPS**.
 
+## Aktywacja Google Analytics 4 (RODO / Consent Mode v2)
+1. W [Google Analytics](https://analytics.google.com/) utwórz usługę i strumień danych Web dla `https://ratazero.pl`, a następnie skopiuj **Identyfikator pomiaru** (`G-XXXXXXXXXX`).
+2. W jednym pliku [`js/analytics.js`](js/analytics.js) w obiekcie `GA4_CONFIG` wklej swój `measurementId` i zmień `enabled: true`.
+3. Zrób `git commit && git push` — analityka uruchomi się na wszystkich 5 podstronach, z zachowaniem pełnego RODO (skrypt GA4 ładuje się dopiero po kliknięciu „Akceptuj analitykę”, z równorzędnym przyciskiem „Tylko niezbędne” i możliwością cofnięcia zgody w stopce).
+
 ## Aktywacja Google AdSense (po uzyskaniu zgody)
 1. W `ads.txt` odkomentuj linię i wpisz swój identyfikator `pub-XXXXXXXXXXXXXXXX`.
 2. W `index.html` odkomentuj blok **Google Consent Mode v2** w `<head>` i włącz w panelu AdSense wbudowany baner RODO (TCF v2.2 CMP).

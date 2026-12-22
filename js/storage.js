@@ -67,30 +67,12 @@
         }
     }
 
-    function isConsentNoticeDismissed() {
-        try {
-            return global.localStorage.getItem(C.STORAGE_KEYS.CONSENT_NOTICE) === 'accepted';
-        } catch (_err) {
-            return false;
-        }
-    }
-
-    function dismissConsentNotice() {
-        try {
-            global.localStorage.setItem(C.STORAGE_KEYS.CONSENT_NOTICE, 'accepted');
-        } catch (_err) {
-            // Ignore restricted storage
-        }
-    }
-
     global.RataZeroStorage = Object.freeze({
         loadScenarios,
         saveScenarios,
         loadLastInputs,
         saveLastInputs,
         loadTheme,
-        saveTheme,
-        isConsentNoticeDismissed,
-        dismissConsentNotice
+        saveTheme
     });
 })(window);

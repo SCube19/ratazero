@@ -9,7 +9,6 @@
     const STORAGE_KEYS = Object.freeze({
         SCENARIOS: 'ratazero_scenarios_v1',
         THEME: 'ratazero_theme_v1',
-        CONSENT_NOTICE: 'ratazero_consent_notice_v1',
         LAST_INPUTS: 'ratazero_last_inputs_v2'
     });
 
